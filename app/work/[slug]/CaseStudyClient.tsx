@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi'
 import { useLanguage } from '@/components/LanguageProvider'
 import type { Project } from '@/data/projects'
+import NextSteps from '@/components/NextSteps'
 
 interface CaseStudyClientProps {
   project: Project
@@ -14,9 +15,10 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
   const { t, language, pathFor } = useLanguage()
 
   return (
-    <article className="min-h-screen">
+    <>
+    <article>
       <div className="container-max section-padding">
-        <div className="max-w-5xl mx-auto fade-up">
+        <div className="max-w-5xl">
           <Link
             href={pathFor('/work')}
             className="inline-flex items-center gap-2 text-sm text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-50 mb-10 transition-colors duration-200"
@@ -27,13 +29,13 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
 
           <header className="mb-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
             <div className="md:col-span-8">
-              <p className="text-xs uppercase tracking-[0.2em] text-accent-700 dark:text-accent-400 font-medium mb-4">
+              <p className="text-[0.9375rem] font-medium text-faint mb-4">
                 {project.category[language]}
               </p>
-              <h1 className="font-display text-4xl md:text-6xl font-semibold leading-[1.05] text-ink-900 dark:text-ink-50 mb-6">
+              <h1 className="display-lg mb-6">
                 {project.title}
               </h1>
-              <p className="text-lg md:text-xl text-ink-600 dark:text-ink-300 leading-relaxed prose-measure">
+              <p className="lede prose-measure">
                 {project.summary[language]}
               </p>
             </div>
@@ -65,7 +67,7 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
             )}
           </header>
 
-          <div className="relative rounded-md overflow-hidden bg-ink-100 dark:bg-ink-900 mb-16">
+          <div className="relative rounded-panel overflow-hidden bg-sunken border border-line mb-16">
             <Image
               src={project.image}
               alt={project.title}
@@ -76,12 +78,12 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
               priority
             />
             {project.concept && (
-              <div className="absolute top-4 left-4 z-10 bg-ink-950/85 text-ink-50 text-xs font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-sm shadow-md backdrop-blur">
+              <div className="absolute top-4 left-4 z-10 bg-raised text-fg text-[0.875rem] font-medium px-3 py-1.5 rounded-md border border-line">
                 {t('work.concept')}
               </div>
             )}
             {project.comingSoon && (
-              <div className="absolute top-4 left-4 bg-accent-500 text-ink-950 text-xs font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-sm shadow-md">
+              <div className="absolute top-4 left-4 bg-raised text-fg text-[0.875rem] font-medium px-3 py-1.5 rounded-md border border-line">
                 {t('work.comingSoon')}
               </div>
             )}
@@ -90,23 +92,23 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 mb-16">
             <div className="md:col-span-8 space-y-12">
               <section>
-                <p className="text-xs uppercase tracking-[0.2em] text-accent-700 dark:text-accent-400 font-medium mb-4">
+                <p className="text-[0.9375rem] font-medium text-faint mb-4">
                   {t('work.problem')}
                 </p>
-                <p className="font-display text-xl md:text-2xl text-ink-900 dark:text-ink-50 leading-snug prose-measure">
+                <p className="text-[1.4rem] font-semibold text-fg leading-snug prose-measure">
                   {project.problem[language]}
                 </p>
               </section>
 
               <section>
-                <p className="text-xs uppercase tracking-[0.2em] text-accent-700 dark:text-accent-400 font-medium mb-4">
+                <p className="text-[0.9375rem] font-medium text-faint mb-4">
                   {t('work.solution')}
                 </p>
                 <div className="space-y-5">
                   {project.solution[language].split('\n\n').map((paragraph) => (
                     <p
                       key={paragraph.slice(0, 32)}
-                      className="text-lg text-ink-700 dark:text-ink-300 leading-relaxed prose-measure"
+                      className="prose-notes"
                     >
                       {paragraph}
                     </p>
@@ -117,7 +119,7 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
 
             <aside className="md:col-span-4 space-y-10 md:pt-1">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-ink-500 font-medium mb-3">
+                <p className="text-[0.9375rem] font-medium text-faint mb-3">
                   {t('work.role')}
                 </p>
                 <p className="text-base text-ink-700 dark:text-ink-300 leading-relaxed">
@@ -126,13 +128,12 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
               </div>
 
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-ink-500 font-medium mb-3">
+                <p className="text-[0.9375rem] font-medium text-faint mb-3">
                   {t('work.tech')}
                 </p>
-                <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-700 dark:text-ink-300">
-                  {project.technologies.map((tech, i) => (
-                    <li key={tech} className="inline-flex items-center gap-3">
-                      {i > 0 && <span aria-hidden className="text-ink-400">·</span>}
+                <ul className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech) => (
+                    <li key={tech} className="rounded-full border border-line px-3 py-1 text-[0.875rem] text-muted">
                       {tech}
                     </li>
                   ))}
@@ -143,7 +144,7 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
 
           {project.gallery && (
             <section className="mb-16">
-              <p className="text-xs uppercase tracking-[0.2em] text-accent-700 dark:text-accent-400 font-medium mb-6">
+              <p className="text-[0.9375rem] font-medium text-faint mb-6">
                 {project.gallery.heading[language]}
               </p>
               {/* A swipeable strip on phones, a grid from md up. The negative
@@ -185,5 +186,7 @@ export default function CaseStudyClient({ project }: CaseStudyClientProps) {
         </div>
       </div>
     </article>
+    <NextSteps />
+    </>
   )
 }

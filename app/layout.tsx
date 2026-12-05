@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Sora } from 'next/font/google'
+import { Instrument_Sans, Newsreader, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { alternatesFor } from '@/lib/i18n'
 import { ThemeProvider } from '@/components/ThemeProvider'
@@ -7,18 +7,30 @@ import { LanguageProvider } from '@/components/LanguageProvider'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import FloatingChats from '@/components/FloatingChats'
+import WelcomeBack from '@/components/WelcomeBack'
 import HtmlLangUpdater from '@/components/HtmlLangUpdater'
 import StructuredData from '@/components/StructuredData'
 
-const display = Bricolage_Grotesque({
+// One working family, Instrument Sans, narrowed on its width axis for
+// headlines. Newsreader only for long reading (notes, the founder letter),
+// JetBrains Mono only for real code.
+const sans = Instrument_Sans({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-display',
+  axes: ['wdth'],
+  variable: '--font-sans',
   display: 'swap',
 })
 
-const body = Sora({
+const serif = Newsreader({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-body',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+})
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
   display: 'swap',
 })
 
@@ -110,7 +122,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <noscript>
           <style>{`.reveal { opacity: 1 !important; transform: none !important; }`}</style>
@@ -127,9 +139,10 @@ export default function RootLayout({
             <a href="#main" className="skip-link">Skip to content</a>
             <div className="min-h-screen flex flex-col">
               <Header />
-              <main id="main" className="flex-1">{children}</main>
+              <main id="main" className="flex-1 pb-16 sm:pb-0">{children}</main>
               <Footer />
               <FloatingChats />
+              <WelcomeBack />
             </div>
           </LanguageProvider>
         </ThemeProvider>

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { PROJECTS } from '@/data/projects'
+import { NOTES } from '@/data/notes'
 import { localizePath } from '@/lib/i18n'
 
 type Entry = {
@@ -15,6 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Entry[] = [
     { path: '/', changeFrequency: 'weekly', priority: 1 },
     { path: '/security-review', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/check', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/notes', changeFrequency: 'weekly', priority: 0.7 },
+    ...NOTES.map((note) => ({
+      path: `/notes/${note.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
     { path: '/work', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/services', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/contact', changeFrequency: 'monthly', priority: 0.7 },

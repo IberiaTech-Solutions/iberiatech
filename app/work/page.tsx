@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import PortfolioSection from '@/components/PortfolioSection'
 import WorkHeader from './WorkHeader'
+import NextSteps from '@/components/NextSteps'
 import { alternatesFor } from '@/lib/i18n'
 
 export const metadata: Metadata = {
@@ -12,9 +13,10 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen">
+    <>
       <WorkHeader />
       <PortfolioSection featuredOnly={false} showHeading={false} showCta={false} layout="grid" />
-    </div>
+      <NextSteps />
+    </>
   )
 }

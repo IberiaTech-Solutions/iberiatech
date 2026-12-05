@@ -15,44 +15,57 @@ interface PortfolioSectionProps {
   className?: string
   // rows: alternating image and text, for the homepage. grid: cards, for /work.
   layout?: 'rows' | 'grid'
+  // Homepage shows a few; /work shows them all.
+  limit?: number
+  // Pick and order specific projects, e.g. the homepage's three.
+  slugs?: string[]
 }
 
 export default function PortfolioSection({
   featuredOnly = false,
   showHeading = true,
   showCta = true,
-  className = 'bg-ink-50 dark:bg-ink-950',
+  className = '',
   layout = 'rows',
+  limit,
+  slugs,
 }: PortfolioSectionProps) {
   const { t, language, pathFor } = useLanguage()
 
-  const projects: Project[] = featuredOnly
-    ? PROJECTS.filter((p) => p.featured)
-    : PROJECTS
+  const all: Project[] = slugs
+    ? slugs.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p))
+    : featuredOnly
+      ? PROJECTS.filter((p) => p.featured)
+      : PROJECTS
+  const projects = limit ? all.slice(0, limit) : all
 
   return (
     <section id="work" className={`section-padding ${className}`}>
       <div className="container-max">
         {showHeading && (
-          <Reveal className="max-w-2xl mb-16 md:mb-24">
-            <p className="text-xs uppercase tracking-[0.2em] text-accent-700 dark:text-accent-400 font-medium mb-5">
-              {language === 'es' ? 'Proyectos recientes' : 'Selected work'}
-            </p>
-            <h2 className="font-display text-4xl md:text-5xl font-semibold text-ink-900 dark:text-ink-50 mb-6 leading-[1.05]">
-              {t('work.title')}
-            </h2>
-            <p className="text-lg text-ink-600 dark:text-ink-300 prose-measure">
-              {t('work.subtitle')}
-            </p>
-          </Reveal>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+            <div className="max-w-2xl">
+              <h2 className="display-lg">{t('work.title')}</h2>
+              <p className="mt-5 text-muted leading-relaxed prose-measure">
+                {language === 'es'
+                  ? 'llm-audit, el escáner open source que uso en cada revisión, y el software que he construido para clientes.'
+                  : 'llm-audit, the open source scanner I use on every review, and the software I’ve built for clients.'}
+              </p>
+            </div>
+            {showCta && featuredOnly && (
+              <Link href={pathFor('/work')} className="btn btn-quiet btn-sm self-start md:self-auto">
+                {t('work.cta')}
+              </Link>
+            )}
+          </div>
         )}
 
         {layout === 'grid' ? (
-          <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6">
-            {projects.map((project, index) => (
-              <Reveal as="li" key={project.slug} delay={(index % 3) * 80}>
+          <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+            {projects.map((project) => (
+              <li key={project.slug}>
                 <ProjectCard project={project} />
-              </Reveal>
+              </li>
             ))}
           </ul>
         ) : (
@@ -69,17 +82,6 @@ export default function PortfolioSection({
           </div>
         )}
 
-        {showCta && featuredOnly && (
-          <div className="mt-16 md:mt-20">
-            <Link
-              href={pathFor('/work')}
-              className="group inline-flex items-center gap-2 text-ink-900 dark:text-ink-50 font-medium hover:text-accent-700 dark:hover:text-accent-400 transition-colors duration-200"
-            >
-              <span>{t('work.cta')}</span>
-              <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
-            </Link>
-          </div>
-        )}
       </div>
     </section>
   )
@@ -100,9 +102,9 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={pathFor(`/work/${project.slug}`)}
-      className="group flex h-full flex-col rounded-lg overflow-hidden border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 transition-colors duration-300 hover:border-ink-400 dark:hover:border-ink-600"
+      className="group flex h-full flex-col"
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-ink-100 dark:bg-ink-950 border-b border-ink-200 dark:border-ink-800">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-sunken border border-line transition-colors duration-300 group-hover:border-line-strong">
         {full ? (
           // top-full with -translate-y-full puts the capture's bottom edge on
           // the frame's bottom edge. Transitioning both together scrolls it
@@ -143,26 +145,22 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
         {(project.concept || project.comingSoon) && (
-          <div className="absolute top-3 left-3 z-10 bg-ink-950/85 text-ink-50 text-[10px] font-semibold uppercase tracking-[0.15em] px-2.5 py-1 rounded-sm backdrop-blur">
+          <div className="absolute top-3 left-3 z-10 bg-raised text-fg text-[0.8125rem] font-medium px-2.5 py-1 rounded-md border border-line">
             {project.concept ? t('work.concept') : t('work.comingSoon')}
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5 md:p-6">
-        <p className="text-[11px] uppercase tracking-[0.15em] text-ink-500 font-medium mb-2">
-          {project.category[language]}
-        </p>
-        <h3 className="font-display text-xl md:text-2xl font-semibold text-ink-900 dark:text-ink-50 mb-2 leading-tight">
-          {project.title}
-        </h3>
-        <p className="text-sm text-ink-600 dark:text-ink-300 leading-relaxed line-clamp-3 mb-5">
+      <div className="flex flex-1 flex-col pt-5">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="text-[1.3rem] font-semibold leading-tight group-hover:underline underline-offset-[0.18em] decoration-1">
+            {project.title}
+          </h3>
+          <p className="text-[0.875rem] text-faint shrink-0">{project.category[language]}</p>
+        </div>
+        <p className="mt-2 text-[0.9875rem] text-muted leading-relaxed line-clamp-3">
           {project.summary[language]}
         </p>
-        <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-ink-900 dark:text-ink-50 group-hover:text-accent-700 dark:group-hover:text-accent-400 transition-colors">
-          {language === 'es' ? 'Ver caso' : 'View case study'}
-          <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
-        </span>
       </div>
     </Link>
   )

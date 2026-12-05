@@ -3,132 +3,88 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from './LanguageProvider'
-import { FiMail, FiMapPin, FiLinkedin } from 'react-icons/fi'
+import { CALENDLY_URL, EMAIL, LINKEDIN_URL, GITHUB_LLM_AUDIT, whatsappLink } from '@/lib/site'
 
 export default function Footer() {
   const { t, language, pathFor } = useLanguage()
-  const currentYear = new Date().getFullYear()
+  const es = language === 'es'
+  const year = new Date().getFullYear()
+
+  const cols = [
+    {
+      title: es ? 'Servicios' : 'Services',
+      links: [
+        { href: pathFor('/security-review'), label: es ? 'Revisión de seguridad' : 'Security review' },
+        { href: pathFor('/services'), label: es ? 'Webs y software' : 'Websites & software' },
+        { href: pathFor('/work'), label: t('nav.work') },
+      ],
+    },
+    {
+      title: es ? 'Gratis' : 'Free',
+      links: [
+        { href: pathFor('/check'), label: t('nav.check') },
+        { href: pathFor('/notes'), label: t('nav.notes') },
+        { href: pathFor('/notes/rss.xml'), label: 'RSS' },
+        { href: GITHUB_LLM_AUDIT, label: 'llm-audit', external: true },
+      ],
+    },
+    {
+      title: t('footer.contact'),
+      links: [
+        { href: CALENDLY_URL, label: t('cta.book'), external: true },
+        { href: `mailto:${EMAIL}`, label: EMAIL },
+        { href: whatsappLink(), label: 'WhatsApp', external: true },
+        { href: LINKEDIN_URL, label: 'LinkedIn', external: true },
+      ],
+    },
+  ]
 
   return (
-    <footer className="bg-ink-950 text-ink-200 border-t border-ink-800">
-      <div className="container-max section-padding">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 relative flex-shrink-0">
-                <Image
-                  src="/images/logos/dark.png"
-                  alt=""
-                  fill
-                  sizes="40px"
-                  className="object-contain"
-                />
-              </div>
-              <span className="font-display text-lg font-semibold text-ink-50">
-                IberiaTech
-              </span>
-            </div>
-            <p className="text-ink-300 max-w-md leading-relaxed prose-measure mb-6">
-              {t('footer.tagline')}
-            </p>
-            <a
-              href="https://www.linkedin.com/company/iberiatechsolutions/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-ink-300 hover:text-ink-50 transition-colors duration-200"
-              aria-label="IberiaTech Solutions on LinkedIn"
-            >
-              <FiLinkedin className="w-4 h-4" aria-hidden />
-              <span>LinkedIn</span>
-            </a>
-          </div>
-
+    <footer className="border-t border-line">
+      <div className="container-max gutter py-14 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-4">
-            <h3 className="text-xs uppercase tracking-[0.2em] mb-5 text-ink-400 font-medium">
-              {t('footer.contact')}
-            </h3>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-3">
-                <FiMail className="w-4 h-4 text-ink-500 mt-0.5 flex-shrink-0" aria-hidden />
-                <a
-                  href="mailto:luis@iberiatechsolutions.com"
-                  className="text-ink-200 hover:text-ink-50 transition-colors duration-200 break-all"
-                >
-                  luis@iberiatechsolutions.com
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <FiMapPin className="w-4 h-4 text-ink-500 flex-shrink-0" aria-hidden />
-                <span className="text-ink-300">Charleston, SC</span>
-              </li>
-            </ul>
+            <Link href={pathFor('/')} className="inline-flex items-center gap-2.5">
+              <span className="w-8 h-8 relative">
+                <Image src="/images/logos/light.png" alt="" fill sizes="32px" className="object-contain dark:hidden" />
+                <Image src="/images/logos/dark.png" alt="" fill sizes="32px" className="object-contain hidden dark:block" />
+              </span>
+              <span className="font-semibold text-fg">IberiaTech Solutions</span>
+            </Link>
+            <p className="mt-4 text-muted max-w-xs leading-relaxed">{t('footer.tagline')}</p>
           </div>
-
-          <div className="md:col-span-3">
-            <h3 className="text-xs uppercase tracking-[0.2em] mb-5 text-ink-400 font-medium">
-              {t('footer.services')}
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href={pathFor('/services')} className="text-ink-200 hover:text-ink-50 transition-colors duration-200">
-                  {t('services.web.title')}
-                </Link>
-              </li>
-              <li>
-                <Link href={pathFor('/services')} className="text-ink-200 hover:text-ink-50 transition-colors duration-200">
-                  {t('services.bilingual.title')}
-                </Link>
-              </li>
-              <li>
-                <Link href={pathFor('/services')} className="text-ink-200 hover:text-ink-50 transition-colors duration-200">
-                  {t('services.apps.title')}
-                </Link>
-              </li>
-              <li>
-                <Link href={pathFor('/security-review')} className="text-ink-200 hover:text-ink-50 transition-colors duration-200">
-                  {t('services.security.title')}
-                </Link>
-              </li>
-              {/* Five services on /services, four in this list. AI Integrations
-                  was the one missing, which is the odd one to drop: it is the
-                  newest offer, the one the chat widget on this very site is a
-                  demonstration of, and the hardest to find by guessing. */}
-              <li>
-                <Link href={pathFor('/services')} className="text-ink-200 hover:text-ink-50 transition-colors duration-200">
-                  {t('services.ai.title')}
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {cols.map((col) => (
+            <nav key={col.title} className="md:col-span-2 lg:col-span-2 md:last:col-span-4" aria-label={col.title}>
+              <h2 className="text-[0.9375rem] font-semibold text-fg">{col.title}</h2>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    {'external' in l && l.external ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-[0.9375rem] text-muted hover:text-fg transition-colors break-all">
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="text-[0.9375rem] text-muted hover:text-fg transition-colors break-all">
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        {/* The registered name, in full.
-            "IberiaTech Solutions" is what the company is called; "IberiaTech
-            Solutions LLC" is what the State of South Carolina has on file, and
-            the two should not differ on the page anybody checks. Apple's
-            Developer Program verifies legal entity name and status against the
-            organisation's own website during enrolment, and a site naming the
-            company without its ending is the kind of small mismatch that turns
-            a verification into a support thread. */}
-        <div className="border-t border-ink-800 mt-16 pt-8 text-xs text-ink-500 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p>
-            &copy; {currentYear} IberiaTech Solutions LLC. {t('footer.rights')}
-          </p>
-          {/* The footer is where a reader looks for this, and until now there
-              was nothing to find. The chat sends what a visitor types to
-              OpenAI and the site markets to Spain in Spanish, so the notice is
-              owed rather than decorative. */}
-          <Link
-            href={pathFor('/privacy')}
-            className="hover:text-ink-300 transition-colors duration-200 underline underline-offset-4"
-          >
-            {language === 'es' ? 'Privacidad' : 'Privacy'}
+        {/* The registered name, in full. "IberiaTech Solutions LLC" is what the
+            State of South Carolina has on file, and Apple's Developer Program
+            checks the legal entity name against the organisation's website. */}
+        <div className="mt-14 pt-6 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.875rem] text-faint">
+          <p>&copy; {year} IberiaTech Solutions LLC. {t('footer.rights')}</p>
+          <Link href={pathFor('/privacy')} className="hover:text-fg transition-colors">
+            {es ? 'Privacidad' : 'Privacy'}
           </Link>
-          <Link
-            href={pathFor('/terms')}
-            className="hover:text-ink-300 transition-colors duration-200 underline underline-offset-4"
-          >
-            {language === 'es' ? 'Aviso legal' : 'Terms'}
+          <Link href={pathFor('/terms')} className="hover:text-fg transition-colors">
+            {es ? 'Aviso legal' : 'Terms'}
           </Link>
         </div>
       </div>
