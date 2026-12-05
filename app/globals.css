@@ -2,82 +2,284 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
+/* The inspection report.
+   Cool white paper, navy ink, colour only as a signal. Every semantic token
+   the components use is defined here, once per theme. */
 :root {
-  --surface: oklch(99% 0.003 265);
-  --surface-2: oklch(96.5% 0.006 265);
-  --text: oklch(22% 0.010 265);
-  --text-muted: oklch(42% 0.014 265);
-  --border: oklch(92% 0.008 265);
-  --focus: oklch(73% 0.170 158);
-
-  /* Brand color stops used in decorative contexts (gradients, selection).
-     Keep in sync with tailwind.config.js primary/accent ramps. */
-  --brand-gradient-primary: oklch(35% 0.140 265 / 0.6);   /* primary-600 @ 60% */
-  --brand-gradient-accent: oklch(42% 0.120 158 / 0.25);   /* accent-800 @ 25% */
-  --brand-selection: oklch(73% 0.170 158 / 0.25);         /* accent-500 @ 25% */
+  --surface: oklch(97.9% 0.005 250);     /* paper */
+  --surface-2: oklch(100% 0 0);          /* raised: panels, the report */
+  --surface-3: oklch(95.2% 0.008 252);   /* sunken: wells, code gutters */
+  --text: oklch(21% 0.055 262);          /* navy ink */
+  --text-muted: oklch(43% 0.035 262);
+  --text-faint: oklch(58% 0.025 260);
+  --border: oklch(90.5% 0.012 258);
+  --border-strong: oklch(81% 0.018 258);
+  --signal: oklch(52% 0.13 160);         /* checked, safe, go */
+  --signal-soft: oklch(94% 0.045 160);
+  --alert: oklch(55% 0.19 25);           /* a finding */
+  --alert-soft: oklch(95.5% 0.03 25);
+  --focus: oklch(55% 0.16 262);
+  --selection: oklch(72% 0.165 160 / 0.28);
+  --shadow-report:
+    0 1px 0 oklch(21% 0.055 262 / 0.04),
+    0 12px 32px -12px oklch(21% 0.055 262 / 0.18),
+    0 40px 80px -40px oklch(21% 0.055 262 / 0.22);
+  color-scheme: light;
 }
 
 .dark {
-  --surface: oklch(15% 0.008 265);
-  --surface-2: oklch(22% 0.010 265);
-  --text: oklch(96.5% 0.006 265);
-  --text-muted: oklch(70% 0.012 265);
-  --border: oklch(28% 0.012 265);
+  --surface: oklch(16.5% 0.035 262);
+  --surface-2: oklch(20.5% 0.04 262);
+  --surface-3: oklch(14% 0.03 262);
+  --text: oklch(95.5% 0.01 255);
+  --text-muted: oklch(76% 0.025 258);
+  --text-faint: oklch(62% 0.025 258);
+  --border: oklch(28% 0.04 262);
+  --border-strong: oklch(38% 0.045 262);
+  --signal: oklch(78% 0.15 160);
+  --signal-soft: oklch(30% 0.06 160);
+  --alert: oklch(72% 0.16 25);
+  --alert-soft: oklch(28% 0.06 25);
+  --focus: oklch(78% 0.12 262);
+  --shadow-report:
+    0 1px 0 oklch(0% 0 0 / 0.2),
+    0 24px 60px -24px oklch(0% 0 0 / 0.6);
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     background-color: var(--surface);
     color: var(--text);
-    font-feature-settings: 'ss01', 'cv11';
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: 'wdth' 100;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display), Georgia, serif;
-    letter-spacing: -0.015em;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-stretch: 88%;
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--text);
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   ::selection {
-    background-color: var(--brand-selection);
+    background-color: var(--selection);
   }
 }
 
 @layer components {
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition-property: opacity, transform;
-    transition-duration: 700ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Layout */
+  .container-max {
+    max-width: 76rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .reveal[data-shown='true'] {
+  .gutter {
+    padding-left: clamp(1.25rem, 4vw, 2.5rem);
+    padding-right: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .section-padding {
+    padding-top: clamp(4rem, 9vw, 8rem);
+    padding-bottom: clamp(4rem, 9vw, 8rem);
+    padding-left: clamp(1.25rem, 4vw, 2.5rem);
+    padding-right: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .prose-measure {
+    max-width: 64ch;
+  }
+
+  /* Type scale: 13 · 15 · 17 · 20 · 24 · 32 · 44 · 60 · 84 */
+  .display-xl {
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    line-height: 0.98;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .display-lg {
+    font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .display-md {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+  }
+
+  .lede {
+    font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  /* A label that names what follows. Sentence case, never tracked caps. */
+  .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-faint);
+  }
+
+  /* Buttons: pills, so they never get mistaken for a panel. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--surface);
+  }
+
+  .btn-primary:hover {
+    background: color-mix(in oklch, var(--text) 86%, var(--surface));
+  }
+
+  .btn-quiet {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    background: transparent;
+  }
+
+  .btn-quiet:hover {
+    border-color: var(--text);
+  }
+
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
+    font-size: 0.9375rem;
+  }
+
+  .link {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  .link:hover {
+    text-decoration-color: var(--text);
+  }
+
+  /* Long-form reading: notes and the founder letter. */
+  .prose-notes {
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.72;
+    color: var(--text);
+    max-width: 66ch;
+  }
+
+  .prose-notes > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose-notes h2 {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 600;
+    margin-top: 2.2em;
+  }
+
+  .prose-notes ul,
+  .prose-notes ol {
+    padding-left: 1.25em;
+  }
+
+  .prose-notes ul { list-style: disc; }
+  .prose-notes ol { list-style: decimal; }
+
+  .prose-notes li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose-notes code {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.82em;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 0.35rem;
+    padding: 0.08em 0.35em;
+  }
+
+  .prose-notes pre {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+  }
+
+  .prose-notes pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .prose-notes a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .reveal {
     opacity: 1;
-    transform: translateY(0);
   }
 
   .fade-up {
-    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .fade-in {
-    animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes fadeUp {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -85,20 +287,15 @@
     }
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
   .skip-link {
     position: absolute;
     top: 0;
     left: 0;
     padding: 0.75rem 1rem;
-    background: var(--surface);
+    background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 0 0 0.25rem 0.25rem;
+    border-radius: 0 0 0.5rem 0.5rem;
     text-decoration: underline;
     transform: translateY(-120%);
     transition: transform 200ms;
@@ -108,37 +305,6 @@
   .skip-link:focus {
     transform: translateY(0);
   }
-
-  .section-padding {
-    padding-top: clamp(3rem, 6vw, 7rem);
-    padding-bottom: clamp(3rem, 6vw, 7rem);
-    padding-left: clamp(1rem, 4vw, 2rem);
-    padding-right: clamp(1rem, 4vw, 2rem);
-  }
-
-  .container-max {
-    max-width: 80rem;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .prose-measure {
-    max-width: 68ch;
-  }
-}
-
-.overflow-x-auto::-webkit-scrollbar {
-  height: 8px;
-}
-
-.overflow-x-auto::-webkit-scrollbar-track {
-  background: var(--border);
-  border-radius: 4px;
-}
-
-.overflow-x-auto::-webkit-scrollbar-thumb {
-  background: var(--text-muted);
-  border-radius: 4px;
 }
 
 .scrollbar-hide {
@@ -147,6 +313,11 @@
 }
 
 .scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* details/summary accordions: hide the default marker. */
+summary::-webkit-details-marker {
   display: none;
 }
 

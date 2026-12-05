@@ -1,15 +1,17 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import ContactDock from './ContactDock'
 
-const WhatsAppChat = dynamic(() => import('./WhatsAppChat'), { ssr: false })
 const AIChatbot = dynamic(() => import('./AIChatbot'), { ssr: false })
 
+// One launcher instead of two bubbles: ContactDock offers the assistant,
+// WhatsApp, email and booking from a single button.
 export default function FloatingChats() {
   return (
     <>
-      <WhatsAppChat phoneNumber="18643657897" />
-      <AIChatbot />
+      <ContactDock />
+      <AIChatbot showLauncher={false} />
     </>
   )
 }

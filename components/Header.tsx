@@ -5,14 +5,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
+import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi'
 import { useLanguage } from './LanguageProvider'
 import { basePath } from '@/lib/i18n'
-import { FiMenu, FiX, FiSun, FiMoon, FiMessageCircle } from 'react-icons/fi'
-
-const WHATSAPP_URL = 'https://wa.me/18643657897'
+import { CALENDLY_URL } from '@/lib/site'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { resolvedTheme, setTheme } = useTheme()
   const { language, setLanguage, t, mounted, pathFor } = useLanguage()
   // The theme is only known in the browser. Until mount, render the light
@@ -22,9 +22,18 @@ export default function Header() {
   const menuRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
-  const toggleLanguage = () => {
-    setLanguage(language === 'en' ? 'es' : 'en')
-  }
+  // The bar is borderless at the top of the page and gains its hairline once
+  // the page moves under it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    setIsMenuOpen(false)
+  }, [pathname])
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -38,12 +47,7 @@ export default function Header() {
 
     const handlePointerDown = (e: PointerEvent) => {
       const target = e.target as Node
-      if (
-        menuRef.current?.contains(target) ||
-        menuButtonRef.current?.contains(target)
-      ) {
-        return
-      }
+      if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return
       setIsMenuOpen(false)
     }
 
@@ -56,10 +60,11 @@ export default function Header() {
   }, [isMenuOpen])
 
   const navItems = [
-    { key: 'nav.home', href: '/' },
+    { key: 'nav.services', href: '/security-review', label: language === 'es' ? 'Revisión de seguridad' : 'Security review' },
     { key: 'nav.work', href: '/work' },
-    { key: 'nav.services', href: '/services' },
-    { key: 'nav.contact', href: '/contact' },
+    { key: 'nav.services', href: '/services', label: language === 'es' ? 'Webs y software' : 'Websites & software' },
+    { key: 'nav.notes', href: '/notes' },
+    { key: 'nav.check', href: '/check' },
   ]
 
   // Nav hrefs are English paths; compare against the English form of the URL.
@@ -69,144 +74,107 @@ export default function Header() {
     return current.startsWith(href)
   }
 
-  const currentLangLabel = language === 'en' ? 'EN' : 'ES'
-  const otherLangLabel = language === 'en' ? 'ES' : 'EN'
-
   return (
-    <header className="bg-[color-mix(in_oklch,var(--surface)_90%,transparent)] backdrop-blur-md border-b border-[var(--border)] sticky top-0 z-50">
-      <div className="container-max">
-        <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
-          <Link href={pathFor('/')} className="flex items-center gap-3 min-w-0 -m-2 p-2 rounded-sm">
-            <div className="w-10 h-10 md:w-11 md:h-11 relative flex-shrink-0">
-              <Image
-                src="/images/logos/light.png"
-                alt=""
-                fill
-                sizes="44px"
-                className="object-contain dark:hidden"
-                priority
-              />
-              <Image
-                src="/images/logos/dark.png"
-                alt=""
-                fill
-                sizes="44px"
-                className="object-contain hidden dark:block"
-              />
-            </div>
-            <span className="font-display text-base md:text-lg font-semibold text-ink-900 dark:text-ink-50 truncate">
-              IberiaTech
+    <header
+      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-300 border-b ${
+        scrolled || isMenuOpen
+          ? 'bg-[color-mix(in_oklch,var(--surface)_94%,transparent)] border-line backdrop-blur-md'
+          : 'bg-paper border-transparent'
+      }`}
+    >
+      <div className="container-max gutter">
+        <div className="flex items-center justify-between gap-4 h-16">
+          <Link href={pathFor('/')} className="flex items-center gap-2.5 min-w-0 -m-2 p-2 rounded-lg">
+            <span className="w-8 h-8 relative flex-shrink-0">
+              <Image src="/images/logos/light.png" alt="" fill sizes="32px" className="object-contain dark:hidden" priority />
+              <Image src="/images/logos/dark.png" alt="" fill sizes="32px" className="object-contain hidden dark:block" />
             </span>
+            <span className="text-[1.05rem] font-semibold tracking-[-0.01em] text-fg">IberiaTech</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label={language === 'es' ? 'Principal' : 'Main'} className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <Link
-                key={item.key}
+                key={item.href}
                 href={pathFor(item.href)}
-                className={`text-sm transition-colors duration-200 py-2 ${
-                  isActive(item.href)
-                    ? 'text-ink-900 dark:text-ink-50 font-semibold'
-                    : 'text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-50'
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`px-3 py-2 rounded-full text-[0.9375rem] transition-colors duration-150 ${
+                  isActive(item.href) ? 'text-fg bg-sunken' : 'text-muted hover:text-fg'
                 }`}
               >
-                {t(item.key)}
+                {item.label ?? t(item.key)}
               </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-1">
             <button
-              onClick={toggleLanguage}
-              className="min-w-[44px] min-h-[44px] px-3 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-ink-50 transition-colors duration-200 rounded-sm"
-              aria-label={
-                language === 'en'
-                  ? 'Current language: English. Switch to Spanish.'
-                  : 'Idioma actual: Español. Cambiar a inglés.'
-              }
+              onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}
+              className="min-w-[44px] min-h-[44px] px-2 inline-flex items-center justify-center text-[0.9375rem] font-medium text-muted hover:text-fg transition-colors rounded-full"
+              aria-label={language === 'en' ? 'Leer en español' : 'Read in English'}
+              lang={language === 'en' ? 'es' : 'en'}
             >
-              <span className="font-mono">{currentLangLabel}</span>
-              <span aria-hidden className="text-ink-400">/</span>
-              <span aria-hidden className="font-mono text-ink-400">{otherLangLabel}</span>
+              {language === 'en' ? 'Español' : 'English'}
             </button>
 
             <button
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
-              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-ink-50 transition-colors duration-200 rounded-sm"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-muted hover:text-fg transition-colors rounded-full"
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
-              {isDark ? (
-                <FiSun className="w-5 h-5" aria-hidden />
-              ) : (
-                <FiMoon className="w-5 h-5" aria-hidden />
-              )}
+              {isDark ? <FiSun className="w-[18px] h-[18px]" aria-hidden /> : <FiMoon className="w-[18px] h-[18px]" aria-hidden />}
             </button>
 
             <a
-              href={WHATSAPP_URL}
+              href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex min-w-[44px] min-h-[44px] items-center justify-center text-ink-700 dark:text-ink-300 hover:text-accent-700 dark:hover:text-accent-400 transition-colors duration-200 rounded-sm"
-              aria-label={language === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp'}
+              className="btn btn-primary btn-sm hidden sm:inline-flex ml-2"
             >
-              <FiMessageCircle className="w-5 h-5" aria-hidden />
+              {t('cta.book')}
             </a>
 
             <button
               ref={menuButtonRef}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-ink-50 transition-colors duration-200 rounded-sm"
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-fg rounded-full"
+              aria-label={isMenuOpen ? (language === 'es' ? 'Cerrar menú' : 'Close menu') : (language === 'es' ? 'Abrir menú' : 'Open menu')}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
             >
-              {isMenuOpen ? (
-                <FiX className="w-5 h-5" aria-hidden />
-              ) : (
-                <FiMenu className="w-5 h-5" aria-hidden />
-              )}
+              {isMenuOpen ? <FiX className="w-5 h-5" aria-hidden /> : <FiMenu className="w-5 h-5" aria-hidden />}
             </button>
           </div>
         </div>
-
-        {isMenuOpen && (
-          <div
-            ref={menuRef}
-            id="mobile-menu"
-            className="md:hidden border-t border-[var(--border)]"
-          >
-            <nav className="px-4 py-4 space-y-1">
-              {navItems.map((item) => (
-                <Link
-                  key={item.key}
-                  href={pathFor(item.href)}
-                  className={`block py-3 px-3 rounded-sm text-base transition-colors duration-200 ${
-                    isActive(item.href)
-                      ? 'text-ink-900 dark:text-ink-50 font-semibold'
-                      : 'text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-ink-50'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {t(item.key)}
-                </Link>
-              ))}
-
-              <div className="border-t border-[var(--border)] pt-3 mt-3">
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 w-full py-3 px-3 rounded-sm text-base text-ink-700 dark:text-ink-300 hover:text-accent-700 dark:hover:text-accent-400 transition-colors duration-200"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <FiMessageCircle className="w-5 h-5" aria-hidden />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-            </nav>
-          </div>
-        )}
       </div>
+
+      {isMenuOpen && (
+        <div ref={menuRef} id="mobile-menu" className="lg:hidden border-t border-line bg-paper">
+          <nav className="container-max gutter py-4" aria-label={language === 'es' ? 'Principal' : 'Main'}>
+            <ul className="divide-y divide-line">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={pathFor(item.href)}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    className={`flex items-center justify-between py-4 text-xl font-medium ${isActive(item.href) ? 'text-fg' : 'text-muted'}`}
+                  >
+                    {item.label ?? t(item.key)}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href={pathFor('/contact')} className="flex py-4 text-xl font-medium text-muted">
+                  {t('nav.contact')}
+                </Link>
+              </li>
+            </ul>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full mt-4">
+              {t('cta.bookLong')}
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   )
 }

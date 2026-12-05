@@ -19,7 +19,9 @@ const handoff = (language: 'en' | 'es'): string =>
     ? 'Esa te la contesta mejor Luis Javier directamente. Escríbele a luis@iberiatechsolutions.com o reserva una llamada de 30 minutos en /contact.'
     : 'That one is better answered by Luis Javier directly. Email luis@iberiatechsolutions.com or book a 30-minute call at /contact.'
 
-export default function AIChatbot() {
+// The launcher lives in ContactDock now; this component only owns the chat
+// window, opened with the 'openAIChat' window event.
+export default function AIChatbot({ showLauncher = true }: { showLauncher?: boolean } = {}) {
   const { language, pathFor } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
@@ -197,6 +199,7 @@ export default function AIChatbot() {
 
   return (
     <>
+      {showLauncher && (
       <button
         ref={triggerRef}
         onClick={() => setIsOpen(true)}
@@ -207,6 +210,7 @@ export default function AIChatbot() {
       >
         {language === 'es' ? 'Asistente IA' : 'AI Assistant'}
       </button>
+      )}
 
       {isOpen && (
         <div
@@ -217,7 +221,7 @@ export default function AIChatbot() {
           className={`fixed z-50 bg-[var(--surface)] rounded-md shadow-2xl border border-[var(--border)] flex flex-col transition-all duration-300 ${
             isExpanded
               ? 'inset-4 md:inset-8'
-              : 'inset-4 md:bottom-40 md:right-6 md:inset-auto md:w-96 md:h-[28rem]'
+              : 'inset-4 md:bottom-24 md:right-6 md:inset-auto md:w-96 md:h-[28rem]'
           }`}
         >
           <div className="flex items-center justify-between p-4 border-b border-[var(--border)]">

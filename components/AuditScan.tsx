@@ -1,7 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { FiRotateCcw } from 'react-icons/fi'
 import { useLanguage } from './LanguageProvider'
+import { GITHUB_LLM_AUDIT } from '@/lib/site'
 
 // Illustrative route handler with the three bug classes llm-audit is built
 // for. Not real llm-audit output: the findings name the OWASP category, not
@@ -26,134 +28,136 @@ const CODE: { text: string; finding?: number }[] = [
 const FINDINGS = [
   {
     owasp: 'LLM02',
+    line: 4,
     en: { title: 'Provider key hardcoded in source', fix: 'Move it to a server env var and rotate it.' },
     es: { title: 'Clave del proveedor en el código', fix: 'Pásala a una variable de entorno y rótala.' },
   },
   {
     owasp: 'LLM05',
+    line: 12,
     en: { title: 'Model output parsed without a schema', fix: 'Validate it before anything uses it.' },
     es: { title: 'Salida del modelo parseada sin esquema', fix: 'Valídala antes de que nada la use.' },
   },
   {
     owasp: 'LLM06',
+    line: 13,
     en: { title: 'The model picks which tool runs', fix: 'Allowlist the tools and check the args.' },
     es: { title: 'El modelo elige qué herramienta se ejecuta', fix: 'Limita las herramientas y valida los argumentos.' },
   },
 ] as const
 
-// The scan finishes at 80% of the track so the result holds on screen for
-// the last stretch before the page moves on.
-const SCAN_END = 0.8
+const DURATION = 3400
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
+const ease = (t: number) => 1 - Math.pow(1 - t, 2)
 
 /**
- * Scroll progress, 0 to 1. On large screens the hero is pinned and progress
- * runs across the section's extra height. Below that nothing is pinned, so
- * progress runs while the panel itself crosses the viewport.
+ * The page's one piece of unprompted motion: the scan runs once, when the
+ * report first comes into view, and can be replayed. No scroll pinning.
  */
-function useScrollProgress(
-  trackRef: RefObject<HTMLElement>,
-  panelRef: RefObject<HTMLElement>
-) {
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setProgress(1)
-      return
-    }
-    const pinned = window.matchMedia('(min-width: 1024px)')
-    let frame = 0
-
-    const measure = () => {
-      frame = 0
-      const vh = window.innerHeight
-      if (pinned.matches && trackRef.current) {
-        const rect = trackRef.current.getBoundingClientRect()
-        const range = rect.height - vh
-        setProgress(range > 0 ? clamp(-rect.top / range) : 1)
-      } else if (panelRef.current) {
-        const rect = panelRef.current.getBoundingClientRect()
-        setProgress(clamp((vh * 0.9 - rect.top) / (vh * 0.6)))
-      }
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(measure)
-    }
-
-    measure()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    pinned.addEventListener('change', onScroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      pinned.removeEventListener('change', onScroll)
-    }
-  }, [trackRef, panelRef])
-
-  return progress
-}
-
-export default function AuditScan({ trackRef }: { trackRef: RefObject<HTMLElement> }) {
+export default function AuditScan() {
   const { language } = useLanguage()
   const panelRef = useRef<HTMLDivElement>(null)
-  const progress = useScrollProgress(trackRef, panelRef)
+  const frame = useRef(0)
+  const [scan, setScan] = useState(0)
 
-  const scan = clamp(progress / SCAN_END)
+  const run = useCallback(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setScan(1)
+      return
+    }
+    cancelAnimationFrame(frame.current)
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = clamp((now - start) / DURATION)
+      setScan(ease(t))
+      if (t < 1) frame.current = requestAnimationFrame(tick)
+    }
+    setScan(0)
+    frame.current = requestAnimationFrame(tick)
+  }, [])
+
+  useEffect(() => {
+    const el = panelRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // A short beat after the headline lands.
+          window.setTimeout(run, 500)
+          obs.disconnect()
+        }
+      },
+      { threshold: 0.35 }
+    )
+    obs.observe(el)
+    return () => {
+      obs.disconnect()
+      cancelAnimationFrame(frame.current)
+    }
+  }, [run])
+
   const done = scan >= 1
   // A line counts as scanned once the beam has passed its middle.
   const scannedLines = Math.floor(scan * CODE.length + 0.5)
   const found = CODE.slice(0, scannedLines).filter((l) => l.finding !== undefined).length
+  const es = language === 'es'
 
   const status = done
-    ? language === 'es'
+    ? es
       ? `${found} hallazgos`
       : `${found} findings`
     : scan > 0
-      ? language === 'es'
-        ? 'analizando…'
-        : 'scanning…'
-      : language === 'es'
-        ? 'desliza para analizar'
-        : 'scroll to scan'
+      ? es
+        ? 'Analizando'
+        : 'Scanning'
+      : es
+        ? 'En cola'
+        : 'Queued'
 
   return (
-    <div
+    <figure
       ref={panelRef}
-      className="rounded-md overflow-hidden bg-primary-950/80 border border-ink-50/10 shadow-2xl shadow-black/40 backdrop-blur-sm"
+      className="relative rounded-panel bg-raised border border-line overflow-hidden"
+      style={{ boxShadow: 'var(--shadow-report)' }}
+      aria-label={es ? 'Ejemplo de revisión de un archivo' : 'Example review of one file'}
     >
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-ink-50/10">
-        <span className="text-[10px] text-ink-300 tracking-wide font-mono">
-          app/api/chat/route.ts
-        </span>
+      <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-line">
+        <div className="min-w-0">
+          <p className="text-[0.8125rem] font-semibold text-fg truncate">
+            {es ? 'Revisión de seguridad, ejemplo' : 'Security review, sample'}
+          </p>
+          <p className="font-mono text-[0.75rem] text-faint truncate">app/api/chat/route.ts</p>
+        </div>
         <span
-          className={`text-[10px] uppercase tracking-[0.2em] tabular-nums transition-colors duration-300 ${
-            done ? 'text-accent-300' : 'text-ink-500'
-          }`}
           aria-live="polite"
+          className={`shrink-0 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.8125rem] font-medium tabular-nums transition-colors duration-300 ${
+            done ? 'bg-alert-soft text-alert' : 'bg-sunken text-muted'
+          }`}
         >
+          <span
+            aria-hidden
+            className={`w-1.5 h-1.5 rounded-full ${done ? 'bg-alert' : scan > 0 ? 'bg-signal animate-pulse' : 'bg-faint'}`}
+          />
           {status}
         </span>
       </div>
 
-      <div className="relative py-3 font-mono text-[11px] sm:text-xs leading-[1.65]">
+      <div className="relative bg-sunken py-3 font-mono text-[11px] sm:text-[12.5px] leading-[1.7]">
         {CODE.map((line, i) => {
           const flagged = line.finding !== undefined && i < scannedLines
           return (
             <div
               key={i}
-              className={`flex whitespace-pre transition-colors duration-500 border-l-2 ${
+              className={`flex whitespace-pre border-l-2 transition-colors duration-500 ${
                 flagged
-                  ? 'bg-red-500/10 border-red-400 text-ink-50'
+                  ? 'bg-alert-soft border-alert text-fg'
                   : i < scannedLines
-                    ? 'border-transparent text-ink-300'
-                    : 'border-transparent text-ink-500'
+                    ? 'border-transparent text-muted'
+                    : 'border-transparent text-faint/70'
               }`}
             >
-              <span aria-hidden className="w-9 shrink-0 pr-3 text-right text-ink-600 select-none">
+              <span aria-hidden className="w-10 shrink-0 pr-3 text-right text-faint/70 select-none tabular-nums">
                 {i + 1}
               </span>
               <span className="min-w-0 overflow-hidden text-ellipsis pr-4">{line.text || ' '}</span>
@@ -163,59 +167,61 @@ export default function AuditScan({ trackRef }: { trackRef: RefObject<HTMLElemen
 
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 h-10 -translate-y-1/2 transition-opacity duration-500"
+          className="pointer-events-none absolute inset-x-0 h-12 -translate-y-1/2 transition-opacity duration-300"
           style={{
             top: `calc(0.75rem + ${scan} * (100% - 1.5rem))`,
             opacity: scan > 0 && !done ? 1 : 0,
-            background:
-              'linear-gradient(to bottom, transparent, oklch(73% 0.170 158 / 0.12) 50%, transparent)',
-            borderBottom: '1px solid oklch(73% 0.170 158 / 0.5)',
+            background: 'linear-gradient(to bottom, transparent, color-mix(in oklch, var(--signal) 14%, transparent) 50%, transparent)',
+            borderBottom: '1px solid color-mix(in oklch, var(--signal) 60%, transparent)',
           }}
         />
       </div>
 
-      <ol className="border-t border-ink-50/10 px-4 py-3 space-y-2.5">
+      <ol className="divide-y divide-line">
         {FINDINGS.map((f, i) => {
           const shown = i < found
-          const copy = f[language === 'es' ? 'es' : 'en']
+          const copy = f[es ? 'es' : 'en']
           return (
             <li
               key={f.owasp}
-              className="flex gap-3 text-xs transition-all duration-500"
-              style={{
-                opacity: shown ? 1 : 0.15,
-                transform: shown ? 'none' : 'translateY(4px)',
-              }}
+              className="flex gap-4 px-5 py-3.5 transition-[opacity,transform] duration-500"
+              style={{ opacity: shown ? 1 : 0.28, transform: shown ? 'none' : 'translateY(3px)' }}
             >
-              <span className="shrink-0 font-mono text-[10px] text-red-300 border border-red-400/40 rounded px-1.5 py-0.5 h-fit">
+              <span className="shrink-0 mt-0.5 rounded-md border border-alert/40 text-alert px-1.5 py-0.5 text-[0.75rem] font-semibold tabular-nums h-fit">
                 {f.owasp}
               </span>
-              <span>
-                <span className="block text-ink-100">{copy.title}</span>
-                <span className="block text-ink-400">{copy.fix}</span>
+              <span className="min-w-0 text-[0.9rem] leading-snug">
+                <span className="block font-medium text-fg">{copy.title}</span>
+                <span className="block text-muted">
+                  {es ? `Línea ${f.line}. ` : `Line ${f.line}. `}
+                  {copy.fix}
+                </span>
               </span>
             </li>
           )
         })}
       </ol>
 
-      <div
-        className="flex items-center justify-between gap-4 px-4 py-2.5 border-t border-ink-50/10 text-[10px] tracking-wide transition-opacity duration-500"
-        style={{ opacity: done ? 1 : 0 }}
-      >
-        <span className="text-ink-300">
-          {language === 'es' ? 'Detectado antes del commit' : 'Caught before the commit lands'}
+      <figcaption className="flex items-center justify-between gap-4 px-5 py-3 border-t border-line text-[0.8125rem] text-faint">
+        <span>
+          {es ? 'Escaneo con ' : 'Scanned with '}
+          <a href={GITHUB_LLM_AUDIT} target="_blank" rel="noopener noreferrer" className="link text-muted">
+            llm-audit
+          </a>
+          {es ? ', luego leído a mano.' : ', then read by hand.'}
         </span>
-        <a
-          href="https://github.com/Javierlozo/llm-audit"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={run}
+          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-muted hover:text-fg hover:bg-sunken transition-[opacity,color,background-color] ${
+            done ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
           tabIndex={done ? 0 : -1}
-          className="text-ink-400 hover:text-accent-300 uppercase tracking-[0.2em] transition-colors"
         >
-          llm-audit
-        </a>
-      </div>
-    </div>
+          <FiRotateCcw className="w-3.5 h-3.5" aria-hidden />
+          {es ? 'Repetir' : 'Replay'}
+        </button>
+      </figcaption>
+    </figure>
   )
 }

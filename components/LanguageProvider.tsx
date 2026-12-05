@@ -22,18 +22,24 @@ const translations = {
     'nav.work': 'Work',
     'nav.services': 'Services',
     'nav.contact': 'Contact',
+    'nav.notes': 'Notes',
+    'nav.check': 'Free self-check',
+    'cta.book': 'Book a free call',
+    'cta.bookLong': 'Book a free 30-minute call',
+    'cta.check': 'Check your app in 2 minutes',
+    'cta.reply': 'I read every message and reply within two business days.',
 
     // Hero
     'hero.title': 'Your AI built the app. I make sure it doesn’t get you hacked.',
     'hero.subtitle':
-      'Apps built with AI tools ship fast and skip the boring parts, like checking who can read whose data. I go through yours the way an attacker would, tell you what’s broken in plain English, and hand you the fixes. I also build websites, online stores, and custom software in English and Spanish. You work directly with me. Not an account manager, not a rotating team.',
+      'Apps built with AI tools ship fast and skip the part where someone checks who can read whose data. I go through yours the way an attacker would, tell you what’s broken in plain English, and hand you the fixes.',
     'hero.cta.work': 'See my work',
     'hero.cta.contact': 'Get in touch',
 
     // Services overview
-    'services.title': 'Problems I solve',
+    'services.title': 'Other things I build',
     'services.subtitle':
-      'Five things that cost small businesses money, starting with the one that can cost the most. Here’s how I fix them.',
+      'The review is the main thing I do. I also build the software around it, in English and Spanish, and I write every line myself.',
     'services.web.title': 'Web & Ecommerce',
     'services.web.desc':
       'Your site is slow, looks like a template, or loses customers at checkout. Usually all three at once. I rebuild it so pages load fast on a phone and the checkout doesn’t leak buyers.',
@@ -120,18 +126,24 @@ const translations = {
     'nav.work': 'Proyectos',
     'nav.services': 'Servicios',
     'nav.contact': 'Contacto',
+    'nav.notes': 'Notas',
+    'nav.check': 'Autoevaluación gratis',
+    'cta.book': 'Reserva una llamada gratis',
+    'cta.bookLong': 'Reserva una llamada gratis de 30 minutos',
+    'cta.check': 'Revisa tu app en 2 minutos',
+    'cta.reply': 'Leo cada mensaje y contesto en dos días laborables como mucho.',
 
     // Hero
     'hero.title': 'La IA te hizo la app. Yo me aseguro de que no te la hackeen.',
     'hero.subtitle':
-      'Las apps hechas con herramientas de IA salen rápido y se saltan la parte aburrida, como comprobar quién puede ver los datos de quién. Reviso la tuya como lo haría un atacante, te cuento qué falla sin tecnicismos y te doy los arreglos. También hago webs, tiendas online y software a medida, en inglés y español. Hablas directamente conmigo. Ni gestor de cuentas, ni un equipo que va rotando.',
+      'Las apps hechas con herramientas de IA salen rápido y se saltan la parte en la que alguien comprueba quién puede ver los datos de quién. Reviso la tuya como lo haría un atacante, te cuento qué falla sin tecnicismos y te doy los arreglos.',
     'hero.cta.work': 'Ver proyectos',
     'hero.cta.contact': 'Contactar',
 
     // Servicios overview
-    'services.title': 'Problemas que resuelvo',
+    'services.title': 'Otras cosas que construyo',
     'services.subtitle':
-      'Cinco cosas que le cuestan dinero a las pequeñas empresas, empezando por la que más cara puede salir. Así las arreglo.',
+      'La revisión es lo principal. También construyo el software de alrededor, en inglés y español, y escribo cada línea yo mismo.',
     'services.web.title': 'Web y Ecommerce',
     'services.web.desc':
       'Tu web va lenta, parece una plantilla o pierde clientes en el checkout. Normalmente las tres cosas a la vez. La reconstruyo para que cargue rápido en móvil y que el checkout no pierda compradores por el camino.',
