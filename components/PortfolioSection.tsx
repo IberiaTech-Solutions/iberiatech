@@ -17,6 +17,8 @@ interface PortfolioSectionProps {
   layout?: 'rows' | 'grid'
   // Homepage shows a few; /work shows them all.
   limit?: number
+  // Pick and order specific projects, e.g. the homepage's three.
+  slugs?: string[]
 }
 
 export default function PortfolioSection({
@@ -26,10 +28,15 @@ export default function PortfolioSection({
   className = '',
   layout = 'rows',
   limit,
+  slugs,
 }: PortfolioSectionProps) {
   const { t, language, pathFor } = useLanguage()
 
-  const all: Project[] = featuredOnly ? PROJECTS.filter((p) => p.featured) : PROJECTS
+  const all: Project[] = slugs
+    ? slugs.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p))
+    : featuredOnly
+      ? PROJECTS.filter((p) => p.featured)
+      : PROJECTS
   const projects = limit ? all.slice(0, limit) : all
 
   return (

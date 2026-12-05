@@ -14,7 +14,7 @@ export default function HomePage() {
       <HeroSection />
       <ReviewSection />
       <CheckTeaser />
-      <PortfolioSection featuredOnly showCta layout="grid" limit={3} />
+      <PortfolioSection featuredOnly showCta layout="grid" slugs={['llm-audit', 'standshot', 'axis']} />
       <ServicesSection />
       <Testimonials />
       <AboutSection />
