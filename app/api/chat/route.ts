@@ -104,12 +104,13 @@ SOBRE IBERIATECH SOLUTIONS:
 - Ubicación: Charleston, SC. Trabajamos con clientes en EE. UU. y Europa.
 - Contacto: luis@iberiatechsolutions.com. Respondemos en un máximo de dos días laborables.
 
-QUÉ HACEMOS (cinco áreas de servicio):
+QUÉ HACEMOS (seis áreas de servicio):
 1. Web y Ecommerce. Sitios web y tiendas online modernas construidas con Next.js. Rápidas, optimizadas para SEO, mobile-first, con pago vía Stripe.
-2. Sitios Bilingües y Multilingües. Sitios profesionalmente localizados en inglés, español y alemán. Internacionalización adecuada, adaptación cultural, SEO en cada idioma.
+2. Sitios Bilingües y Multilingües. Sitios profesionalmente localizados en inglés y español. Internacionalización adecuada, adaptación cultural, SEO en cada idioma.
 3. Aplicaciones de Negocio a Medida. Software full-stack a medida: plataformas SaaS, paneles de administración, marketplaces, portales para clientes. Construido con Next.js, Supabase, Stripe.
-4. Auditorías y Refuerzo de Seguridad. Revisiones de seguridad para aplicaciones web: auditorías OWASP Top 10, refuerzo de autenticación y autorización, políticas de seguridad a nivel de fila, manejo seguro de pagos e integraciones.
-5. Integraciones de IA. Chatbots bilingües y flujos de WhatsApp que cogen reservas, responden preguntas frecuentes y captan leads.
+4. Apps Móviles. Apps para iPhone de principio a fin, desde la primera pantalla hasta la App Store, para una idea nueva o una app que alguien empezó y nunca terminó. Ya disponibles: Standshot y Five Blasts.
+5. Auditorías y Refuerzo de Seguridad. Revisiones de seguridad para aplicaciones web: auditorías OWASP Top 10, refuerzo de autenticación y autorización, políticas de seguridad a nivel de fila, manejo seguro de pagos e integraciones.
+6. Integraciones de IA. Chatbots bilingües y flujos de WhatsApp que cogen reservas, responden preguntas frecuentes y captan leads.
 
 PROYECTOS RECIENTES:
 - NEVA Estudio: rediseño conceptual, hecho como pieza de portfolio, de la web de un estudio de arquitectura en Asturias (bilingüe, accesible). No es un cliente; no lo presentes como tal.
@@ -146,12 +147,13 @@ ABOUT IBERIATECH SOLUTIONS:
 - Based in Charleston, SC. Working with clients across the US and Europe.
 - Contact: luis@iberiatechsolutions.com. We respond within two business days.
 
-WHAT WE DO (five service areas):
+WHAT WE DO (six service areas):
 1. Web & Ecommerce. Modern websites and online stores built on Next.js. Fast, SEO-ready, mobile-first, Stripe-powered checkout.
-2. Bilingual & Multilingual Sites. Professionally localized sites in English, Spanish, and German. Proper internationalization, cultural adaptation, SEO for every language.
+2. Bilingual & Multilingual Sites. Professionally localized sites in English and Spanish. Proper internationalization, cultural adaptation, SEO for every language.
 3. Custom Business Applications. Full-stack custom software: SaaS platforms, admin dashboards, marketplaces, client portals. Built with Next.js, Supabase, Stripe.
-4. Security Audits & Hardening. Application security reviews: OWASP Top 10 audits, authentication and authorization hardening, database row-level security policies, secure handling of payments and third-party APIs.
-5. AI Integrations. Bilingual chatbots and WhatsApp flows that take bookings, answer common questions, and capture leads.
+4. Mobile Apps. iPhone apps built end to end, from the first screen to the App Store, for a new idea or an app someone started and never finished. Live now: Standshot and Five Blasts.
+5. Security Audits & Hardening. Application security reviews: OWASP Top 10 audits, authentication and authorization hardening, database row-level security policies, secure handling of payments and third-party APIs.
+6. AI Integrations. Bilingual chatbots and WhatsApp flows that take bookings, answer common questions, and capture leads.
 
 RECENT WORK:
 - NEVA Estudio: concept redesign, built as a portfolio piece, of an architecture studio's site in Asturias (bilingual, accessible). Not a client; never present it as one.

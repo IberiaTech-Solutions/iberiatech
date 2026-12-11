@@ -46,6 +46,7 @@ export default function StructuredData() {
       'Ecommerce Development',
       'Bilingual Website Design',
       'Custom Business Applications',
+      'Mobile App Development',
     ],
     keywords: [
       'AI app security review',
@@ -59,9 +60,10 @@ export default function StructuredData() {
       'ecommerce development',
       'bilingual websites',
       'custom business applications',
+      'iPhone app development',
       'Charleston SC',
     ].join(', '),
-    knowsLanguage: ['English', 'Spanish', 'German'],
+    knowsLanguage: ['English', 'Spanish'],
     sameAs: ['https://www.linkedin.com/company/iberiatechsolutions/'],
   }
 

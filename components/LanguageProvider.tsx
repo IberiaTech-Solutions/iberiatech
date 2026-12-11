@@ -45,7 +45,7 @@ const translations = {
       'Your site is slow, looks like a template, or loses customers at checkout. Usually all three at once. I rebuild it so pages load fast on a phone and the checkout doesn’t leak buyers.',
     'services.bilingual.title': 'Bilingual & Multilingual Sites',
     'services.bilingual.desc':
-      'Half your customers speak Spanish and your site is English-only. That is money walking out the door. I build sites in English, Spanish, and German where each language reads like it was written there, because it was.',
+      'Half your customers speak Spanish and your site is English-only. That is money walking out the door. I build sites in English and Spanish, where each language reads like it was written there, because it was.',
     'services.apps.title': 'Custom Business Applications',
     'services.apps.desc':
       'You run the business on spreadsheets, email, and three SaaS tools that don’t talk to each other. I replace the stack with one piece of software built around how you actually work. A dashboard, a portal, a marketplace, or an internal tool nobody outside the office will ever see.',
@@ -154,7 +154,7 @@ const translations = {
       'Tu web va lenta, parece una plantilla o pierde clientes en el checkout. Normalmente las tres cosas a la vez. La reconstruyo para que cargue rápido en móvil y que el checkout no pierda compradores por el camino.',
     'services.bilingual.title': 'Sitios Bilingües y Multilingües',
     'services.bilingual.desc':
-      'La mitad de tus clientes hablan español y tu web es solo en inglés. Eso son ventas que se escapan. Hago webs en inglés, español y alemán donde cada idioma suena como si se hubiera escrito ahí, porque se ha escrito ahí.',
+      'La mitad de tus clientes hablan español y tu web es solo en inglés. Eso son ventas que se escapan. Hago webs en inglés y español, donde cada idioma suena como si se hubiera escrito ahí, porque se ha escrito ahí.',
     'services.apps.title': 'Aplicaciones de Negocio a Medida',
     'services.apps.desc':
       'Llevas el negocio con hojas de cálculo, email y tres herramientas SaaS que no se hablan entre sí. Lo sustituyo por un software hecho a tu forma de trabajar. Un panel, un portal, un marketplace o una herramienta interna que no va a ver nadie de fuera.',

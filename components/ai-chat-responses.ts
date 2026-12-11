@@ -18,11 +18,11 @@ const RESPONSES: Record<Language, Record<Intent, string>> = {
     greeting:
       "Hey. Ask about Luis Javier's work, the stack, or how to start a project.",
     services:
-      "Five: web and ecommerce, bilingual sites (EN/ES/DE), custom business apps, security audits, and AI integrations. Which one's relevant?",
+      "Six: web and ecommerce, bilingual sites (EN/ES), custom business apps, mobile apps, security audits, and AI integrations. Which one's relevant?",
     web:
       "Websites and online stores on Next.js. The goal is pages that load fast on a phone and a checkout that doesn't leak customers. Stripe when you need it.",
     bilingual:
-      "Sites in English, Spanish, and German. Luis Javier grew up in Spain and lives in the US, so the Spanish side isn't a Google Translate pass. It's written.",
+      "Sites in English and Spanish. Luis Javier grew up in Spain and lives in the US, so the Spanish side isn't a Google Translate pass. It's written.",
     apps:
       "The bigger engagements: SaaS platforms, admin dashboards, marketplaces, client portals. Axis, a subscription platform for exit planning advisors, is live in production and still being built on.",
     security:
@@ -44,11 +44,11 @@ const RESPONSES: Record<Language, Record<Intent, string>> = {
     greeting:
       'Hola. Pregunta sobre el trabajo de Luis Javier, el stack o cómo empezar un proyecto.',
     services:
-      'Cinco: web y ecommerce, sitios bilingües (EN/ES/DE), aplicaciones de negocio a medida, auditorías de seguridad e integraciones de IA. ¿Cuál te interesa?',
+      'Seis: web y ecommerce, sitios bilingües (EN/ES), aplicaciones de negocio a medida, apps móviles, auditorías de seguridad e integraciones de IA. ¿Cuál te interesa?',
     web:
       'Webs y tiendas online sobre Next.js. La idea es que carguen rápido en móvil y que el checkout no pierda clientes. Stripe cuando hace falta.',
     bilingual:
-      'Sitios en inglés, español y alemán. Luis Javier creció en España y vive en EE. UU., así que el lado español no es Google Translate. Está escrito.',
+      'Sitios en inglés y español. Luis Javier creció en España y vive en EE. UU., así que el lado español no es Google Translate. Está escrito.',
     apps:
       'Los proyectos más grandes: plataformas SaaS, paneles de administración, marketplaces, portales de cliente. Axis, plataforma de suscripción para asesores de salida, está en producción y sigue creciendo.',
     security:
@@ -72,7 +72,7 @@ const INTENT_KEYWORDS: Array<{ intent: Intent; keywords: string[] }> = [
   { intent: 'greeting', keywords: ['hello', 'hi ', 'hola'] },
   { intent: 'security', keywords: ['security', 'seguridad', 'owasp', 'audit', 'auditoría', 'pentest', 'hardening'] },
   { intent: 'web', keywords: ['ecommerce', 'e-commerce', 'shop', 'store', 'tienda', 'web', 'website', 'sitio'] },
-  { intent: 'bilingual', keywords: ['bilingual', 'spanish', 'german', 'multilingual', 'español', 'alemán', 'bilingüe', 'idioma', 'language'] },
+  { intent: 'bilingual', keywords: ['bilingual', 'spanish', 'multilingual', 'español', 'bilingüe', 'idioma', 'language'] },
   { intent: 'apps', keywords: ['saas', 'app', 'platform', 'dashboard', 'marketplace', 'portal', 'aplicación', 'plataforma'] },
   { intent: 'services', keywords: ['service', 'servicio', 'what do you do', 'qué hacen', 'qué haces', 'offer', 'ofrecen'] },
   { intent: 'process', keywords: ['process', 'proceso', 'how do you work', 'cómo trabajan', 'cómo trabajáis'] },
