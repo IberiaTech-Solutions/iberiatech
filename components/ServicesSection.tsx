@@ -7,6 +7,7 @@ const SERVICES = [
   { titleKey: 'services.web.title', descKey: 'services.web.desc', evidenceKey: 'services.web.evidence' },
   { titleKey: 'services.bilingual.title', descKey: 'services.bilingual.desc', evidenceKey: 'services.bilingual.evidence' },
   { titleKey: 'services.apps.title', descKey: 'services.apps.desc', evidenceKey: 'services.apps.evidence' },
+  { titleKey: 'services.mobile.title', descKey: 'services.mobile.desc', evidenceKey: 'services.mobile.evidence' },
   { titleKey: 'services.ai.title', descKey: 'services.ai.desc', evidenceKey: 'services.ai.evidence' },
 ] as const
 

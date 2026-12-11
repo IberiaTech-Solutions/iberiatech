@@ -49,6 +49,9 @@ const translations = {
     'services.apps.title': 'Custom Business Applications',
     'services.apps.desc':
       'You run the business on spreadsheets, email, and three SaaS tools that don’t talk to each other. I replace the stack with one piece of software built around how you actually work. A dashboard, a portal, a marketplace, or an internal tool nobody outside the office will ever see.',
+    'services.mobile.title': 'Mobile Apps',
+    'services.mobile.desc':
+      'You have an app idea, or an app someone started and never finished. I build iPhone apps end to end, from the first screen to the App Store, and I write every line myself.',
     'services.security.title': 'AI App Security Reviews',
     'services.security.desc':
       'You built the app with Lovable, Bolt, Cursor or another AI tool, and it works. What nobody has checked is whether a stranger can read your customers’ data, get past the paywall, or run up your OpenAI bill. A review has a fixed scope and a fixed price, and you get it back in one week. I run an automated scan with llm-audit, then read the code by hand to catch what a scanner misses. You get every finding written up with a prompt you can paste into your AI tool to fix it, plus a call where I walk you through all of it.',
@@ -59,6 +62,8 @@ const translations = {
     'services.bilingual.evidence':
       'Recently shipped → Tinta Gallery · Concept → NEVA Estudio',
     'services.apps.evidence': 'Live → Axis, a platform for exit-planning advisors',
+    'services.mobile.evidence':
+      'Live now: Standshot, filming locations for movie lovers, and Five Blasts, live vessel tracking for Charleston Harbor.',
     'services.security.evidence':
       'GIAC GCIH · GSEC · GFACT certified · 1st place, HackOps 2024 · author of llm-audit',
     'services.ai.evidence':
@@ -153,6 +158,9 @@ const translations = {
     'services.apps.title': 'Aplicaciones de Negocio a Medida',
     'services.apps.desc':
       'Llevas el negocio con hojas de cálculo, email y tres herramientas SaaS que no se hablan entre sí. Lo sustituyo por un software hecho a tu forma de trabajar. Un panel, un portal, un marketplace o una herramienta interna que no va a ver nadie de fuera.',
+    'services.mobile.title': 'Apps Móviles',
+    'services.mobile.desc':
+      'Tienes una idea de app, o una app que alguien empezó y nunca terminó. Hago apps para iPhone de principio a fin, desde la primera pantalla hasta la App Store, y escribo cada línea yo mismo.',
     'services.security.title': 'Revisiones de Seguridad para Apps Hechas con IA',
     'services.security.desc':
       'Has hecho la app con Lovable, Bolt, Cursor u otra herramienta de IA, y funciona. Lo que nadie ha comprobado es si un desconocido puede ver los datos de tus clientes, saltarse el pago o dispararte la factura de OpenAI. La revisión tiene un alcance cerrado y un precio cerrado, y la tienes en una semana. Paso un escaneo automático con llm-audit y luego leo el código a mano para encontrar lo que el escáner no ve. Recibes cada fallo por escrito con un prompt que puedes pegar en tu herramienta de IA para arreglarlo, y una llamada en la que te lo explico todo.',
@@ -163,6 +171,8 @@ const translations = {
     'services.bilingual.evidence':
       'Recién entregado → Tinta Gallery · Concepto → NEVA Estudio',
     'services.apps.evidence': 'En producción → Axis, plataforma para asesores de salida',
+    'services.mobile.evidence':
+      'Ya disponibles: Standshot, localizaciones de rodaje para amantes del cine, y Five Blasts, seguimiento de barcos en directo en el puerto de Charleston.',
     'services.security.evidence':
       'GIAC GCIH · GSEC · GFACT · 1º puesto HackOps 2024 · autor de llm-audit',
     'services.ai.evidence':
