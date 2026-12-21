@@ -36,3 +36,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Private business notes, kept on the Mac (~/Documents/IberiaTech), never in this public repo
+ARCHITECTURE.md
+PLAYBOOK.md

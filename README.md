@@ -1,226 +1,60 @@
-# IberiaTech Solutions - Business Website
+# IberiaTech Solutions
 
-A modern, bilingual business website built with Next.js 14, React, and Tailwind CSS. Designed to serve both US and Spanish markets with seamless language switching and AI-powered features.
+The website of IberiaTech Solutions, live at [iberiatechsolutions.com](https://www.iberiatechsolutions.com), in English
+and Spanish. IberiaTech builds websites and online shops, custom business applications, mobile apps and AI
+integrations for small businesses in the United States and Spain, and reviews the security of apps built with AI.
 
-![IberiaTech Solutions](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
-![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38B2AC?style=for-the-badge&logo=tailwind-css)
+## What's on the site
 
-## 🌟 Features
+Every page has a Spanish version under `/es`.
 
-- 🌍 **Bilingual Support**: Full English/Spanish translation system with seamless language switching
-- 📱 **Mobile-First Design**: Responsive design optimized for all devices
-- ⚡ **Modern Tech Stack**: Next.js 14, React 18, TypeScript, Tailwind CSS
-- 🎨 **Beautiful UI**: Professional design with smooth animations using Framer Motion
-- 🌙 **Dark Mode**: Toggle between light and dark themes
-- 📧 **Contact Form**: Functional contact form with mailto integration
-- 🔍 **SEO Optimized**: Meta tags and structured data for search engines
-- 🤖 **AI-Powered Features**: Highlighting AI capabilities and integrations
-- 🚀 **Performance**: Optimized for speed and Core Web Vitals
-- 🎯 **Business Focused**: Designed for small and medium businesses
+| Page | What it is |
+|---|---|
+| `/` | Home: services, recent work, reviews, frequently asked questions |
+| `/services` | The four services, with what each includes |
+| `/work`, `/work/<slug>` | Projects, one page each (`data/projects.ts`) |
+| `/notes`, `/notes/<slug>` | Notes, with an RSS feed at `/notes/rss.xml` (`data/notes.ts`) |
+| `/check` | A free security self-check for apps built with AI (`data/selfcheck.ts`) |
+| `/security-review` | The paid security review for those apps |
+| `/contact` | How to get in touch |
+| `/privacy`, `/terms` | Privacy policy and terms |
 
-## 🛠 Tech Stack
+The site's chat assistant answers through `app/api/chat/route.ts`. It is rate limited and in production it only
+answers requests from the site's own pages.
 
-### Frontend
-- **Next.js 14** - React framework with App Router
-- **React 18** - UI library with hooks and modern patterns
-- **TypeScript** - Type-safe JavaScript
-- **Tailwind CSS** - Utility-first CSS framework
-- **Framer Motion** - Animation library
+## Stack
 
-### Features & Integrations
-- **next-themes** - Dark/light mode support
-- **React Icons** - Feather icons for UI elements
-- **Custom i18n** - Internationalization system
-- **Responsive Design** - Mobile-first approach
-- **SEO Optimization** - Meta tags and structured data
+Next.js 14 (App Router), React 18, TypeScript and Tailwind CSS 3, with `next-themes` for light and dark mode and
+`react-icons`. Translations live in `components/LanguageProvider.tsx` and `lib/i18n.ts`. Hosted on Vercel, which
+deploys every push to `main`.
 
-## 🚀 Getting Started
+## Running it locally
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-- Git
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Javierlozo/iberiatech.git
-   cd iberiatech
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-4. **Open your browser:**
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
-## 📁 Project Structure
-
-```
-iberiatech/
-├── app/                          # Next.js 14 app directory
-│   ├── globals.css              # Global styles and Tailwind directives
-│   ├── layout.tsx               # Root layout with providers
-│   └── page.tsx                 # Home page orchestrating all sections
-├── components/                   # React components
-│   ├── Header.tsx               # Navigation header with language/theme toggles
-│   ├── Footer.tsx                # Site footer with contact info
-│   ├── HeroSection.tsx          # Hero section with CTA buttons
-│   ├── AboutSection.tsx          # About section with stats and testimonials
-│   ├── ServicesSection.tsx       # Services showcase
-│   ├── WhyChooseUsSection.tsx    # Why choose us section
-│   ├── TrustedBySection.tsx      # Client logos section
-│   ├── PricingSection.tsx        # Pricing packages
-│   ├── PortfolioSection.tsx      # Portfolio showcase
-│   ├── ContactSection.tsx        # Contact form and info
-│   ├── LanguageProvider.tsx      # i18n context and translations
-│   └── ThemeProvider.tsx         # Theme context
-├── public/                       # Static assets
-│   ├── favicon.svg              # Site favicon
-│   └── images/                  # Image assets
-├── tailwind.config.js           # Tailwind configuration
-├── next.config.js               # Next.js configuration
-├── tsconfig.json                # TypeScript configuration
-└── package.json                 # Dependencies and scripts
+```bash
+git clone https://github.com/IberiaTech-Solutions/iberiatech.git
+cd iberiatech
+npm install
+npm run dev
 ```
 
-## 🎨 Customization
+Then open http://localhost:3000. The chat assistant needs `OPENAI_API_KEY` in `.env.local`. That file is ignored by
+git and must never be committed. The rest of the site runs without it.
 
-### Adding New Translations
+```bash
+npm run build   # production build
+npm run lint    # ESLint
+```
 
-1. Open `components/LanguageProvider.tsx`
-2. Add new translation keys to the `translations` object:
-   ```typescript
-   en: {
-     'new.key': 'English text',
-     // ...
-   },
-   es: {
-     'new.key': 'Texto en español',
-     // ...
-   }
-   ```
-3. Use the `t()` function in components:
-   ```typescript
-   const { t } = useLanguage()
-   return <h1>{t('new.key')}</h1>
-   ```
+## Where things are
 
-### Modifying Content
+| Folder | Holds |
+|---|---|
+| `app/` | Routes, the `/es` mirror, the chat API, sitemap, robots and the share image |
+| `components/` | Page sections and shared pieces |
+| `data/` | Projects, notes and the self-check questions |
+| `lib/` | Site settings, translations and the RSS feed |
+| `public/` | Favicons and images |
 
-- **Services**: Edit `components/ServicesSection.tsx`
-- **Pricing**: Edit `components/PricingSection.tsx`
-- **Portfolio**: Edit `components/PortfolioSection.tsx`
-- **Contact Info**: Edit `components/ContactSection.tsx` and `components/Footer.tsx`
-- **About**: Edit `components/AboutSection.tsx`
+## Licence
 
-### Styling
-
-- **Global styles**: `app/globals.css`
-- **Tailwind config**: `tailwind.config.js`
-- **Component styles**: Use Tailwind classes in components
-- **Custom classes**: Defined in `globals.css` (e.g., `btn-primary`, `section-padding`)
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Connect your repository to [Vercel](https://vercel.com)
-3. Deploy automatically with zero configuration
-
-### Other Platforms
-
-1. **Build the project:**
-   ```bash
-   npm run build
-   ```
-
-2. **Deploy the `.next` folder** to your hosting platform:
-   - Netlify
-   - AWS Amplify
-   - DigitalOcean App Platform
-   - Any static hosting service
-
-## 💼 Business Information
-
-### IberiaTech Solutions LLC
-
-- **Email**: luis@iberiatechsolutions.com
-- **Location**: Charleston, SC, USA
-- **Founded**: 2024
-- **LinkedIn**: [linkedin.com/company/iberiatech](https://linkedin.com/company/iberiatech)
-
-### Services Offered
-
-- **Web Development**: React, Next.js, TypeScript, Scalable Architecture
-- **Mobile-First Design**: Touch-friendly interfaces optimized for all devices
-- **Bilingual Websites**: English & Spanish with cultural adaptation
-- **Security & Authentication**: Enterprise-grade security measures
-- **SEO & Performance**: Search optimization and speed optimization
-- **AI-Powered Features**: Chatbots, virtual assistants, intelligent search
-- **Ongoing Support**: Long-term maintenance and technical support
-
-### Monthly Plans (no big upfront cost)
-
-| Plan | Price | Description |
-|------|-------|-------------|
-| **Starter** | $149/mo | Up to 4 pages, basic SEO, hosting & domain included, monthly maintenance, English & Spanish |
-| **Business** | $249/mo | Up to 7 pages + blog, advanced SEO + Analytics, monthly content updates, priority support |
-| **Custom** | $449/mo+ | eCommerce, booking, portals, apps. Full SEO, ongoing development, same-day support |
-
-All plans include design, development, hosting, domain, and maintenance. 12-month commitment.
-
-## 🌐 Live Demo
-
-Visit the live website: [iberiatech.com](https://iberiatech.com) (when deployed)
-
-## 📱 Screenshots
-
-### Desktop View
-![Desktop View](https://via.placeholder.com/800x600/002F71/FFFFFF?text=IberiaTech+Solutions+Desktop)
-
-### Mobile View
-![Mobile View](https://via.placeholder.com/400x600/002F71/FFFFFF?text=IberiaTech+Solutions+Mobile)
-
-## 🤝 Contributing
-
-This is a proprietary project owned by IberiaTech Solutions LLC. For business inquiries or collaboration opportunities, please contact:
-
-- **Email**: luis@iberiatechsolutions.com
-
-## 📄 License
-
-This project is proprietary software owned by IberiaTech Solutions LLC. All rights reserved.
-
-## 🆘 Support
-
-For technical support or business inquiries:
-
-- **Email**: luis@iberiatechsolutions.com
-- **Business Hours**: Monday - Friday, 9 AM - 6 PM EST
-
-## 🔗 Links
-
-- **Website**: [iberiatech.com](https://iberiatech.com)
-- **LinkedIn**: [linkedin.com/company/iberiatech](https://linkedin.com/company/iberiatech)
-- **GitHub**: [github.com/Javierlozo/iberiatech](https://github.com/Javierlozo/iberiatech)
-- **Portfolio**: [luislozoya.com](https://luislozoya.com)
-
----
-
-**Built with ❤️ by IberiaTech Solutions** - Empowering businesses with innovative tech solutions for a digital future.
+All rights reserved. The code is public so clients can see how their site is built. It is not licensed for reuse.
