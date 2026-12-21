@@ -5,15 +5,15 @@ import { NOTES, getNote } from '@/data/notes'
 import { alternatesFor } from '@/lib/i18n'
 
 interface PageProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export function generateStaticParams() {
   return NOTES.map((note) => ({ slug: note.slug }))
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const note = getNote(params.slug)
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const note = getNote((await params).slug)
   if (!note) return { title: 'Note not found' }
   return {
     title: note.title.en,
@@ -23,8 +23,8 @@ export function generateMetadata({ params }: PageProps): Metadata {
   }
 }
 
-export default function NotePage({ params }: PageProps) {
-  const note = getNote(params.slug)
+export default async function NotePage({ params }: PageProps) {
+  const note = getNote((await params).slug)
   if (!note) notFound()
   return <NoteArticle note={note} lang="en" />
 }

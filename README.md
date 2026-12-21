@@ -1,8 +1,9 @@
 # IberiaTech Solutions
 
 The website of IberiaTech Solutions, live at [iberiatechsolutions.com](https://www.iberiatechsolutions.com), in English
-and Spanish. IberiaTech builds websites and online shops, custom business applications, mobile apps and AI
-integrations for small businesses in the United States and Spain, and reviews the security of apps built with AI.
+and Spanish. IberiaTech reviews the security of apps built with AI tools (Lovable, Bolt, Cursor, Replit, v0, Claude
+Code), and builds websites and online shops, custom business applications, mobile apps and AI integrations for
+small businesses in the United States and Spain.
 
 ## What's on the site
 
@@ -24,8 +25,8 @@ answers requests from the site's own pages.
 
 ## Stack
 
-Next.js 14 (App Router), React 18, TypeScript and Tailwind CSS 3, with `next-themes` for light and dark mode and
-`react-icons`. Translations live in `components/LanguageProvider.tsx` and `lib/i18n.ts`. Hosted on Vercel, which
+Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 3, with `next-themes` for light and dark mode and
+`react-icons`. Node.js 20.9 or later. Translations live in `components/LanguageProvider.tsx` and `lib/i18n.ts`. Hosted on Vercel, which
 deploys every push to `main`.
 
 ## Running it locally
@@ -42,7 +43,7 @@ git and must never be committed. The rest of the site runs without it.
 
 ```bash
 npm run build   # production build
-npm run lint    # ESLint
+npm run lint    # ESLint (eslint.config.mjs)
 ```
 
 ## Where things are
